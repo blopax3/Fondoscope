@@ -23,7 +23,7 @@ class MorningstarSearchTest(unittest.TestCase):
         self.assertEqual(candidates[0].currency, "EUR")
         self.assertEqual(candidates[0].candidate_ids, [("i", "F00000WI0D")])
         args, kwargs = session.return_value.get.call_args
-        self.assertTrue(args[0].endswith("/security/screener"))
+        self.assertEqual(args[0], "https://lt.morningstar.com/api/rest.svc/1c6qh1t6k9/security/screener")
         self.assertEqual(kwargs["params"]["filters"], f"ISIN:EQ:{ISIN}")
         self.assertEqual(kwargs["params"]["securityDataPoints"], "SecId,Name,ISIN,Currency")
         session.return_value.post.assert_not_called()

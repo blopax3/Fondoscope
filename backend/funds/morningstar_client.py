@@ -79,7 +79,7 @@ def search_candidates(isin: str, timeout: int = 8, language: str = "en", deadlin
         raise MorningstarScraperError("ISIN inválido." if language == "es" else "Invalid ISIN.")
     # The old SecuritySearch.ashx redirects to the global homepage without results.
     # Use the same public Integrated Web Tools service as the history endpoint.
-    url = "https://lt.morningstar.com/api/rest.svc/t92wz0sj7c/security/screener"
+    url = "https://lt.morningstar.com/api/rest.svc/1c6qh1t6k9/security/screener"
     try:
         response = _localized_session(language).get(url, params={
             "page": 1,

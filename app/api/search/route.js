@@ -28,7 +28,7 @@ async function searchMorningstar(query, language) {
     securityDataPoints: "SecId,Name,ISIN,Currency",
     term: query,
   });
-  const response = await fetch(`https://lt.morningstar.com/api/rest.svc/t92wz0sj7c/security/screener?${params}`, {
+  const response = await fetch(`https://lt.morningstar.com/api/rest.svc/1c6qh1t6k9/security/screener?${params}`, {
     headers: { ...languageHeaders(language), Referer: "https://www.morningstar.es/" },
     next: { revalidate: 300 },
     signal: AbortSignal.timeout(SEARCH_TIMEOUT_MS),

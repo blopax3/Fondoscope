@@ -25,6 +25,19 @@ try {
   assert.deepEqual(body.results, []);
   assert.match(response.headers.get("cache-control"), /s-maxage=604800,/);
 
+  globalThis.fetch = async (url) => {
+    if (!String(url).includes("morningstar")) return Response.json({ quotes: [] });
+    const endpoint = new URL(url);
+    assert.equal(endpoint.pathname, "/api/rest.svc/1c6qh1t6k9/security/screener");
+    assert.equal(endpoint.searchParams.get("term"), "azvalor");
+    return Response.json({ rows: [{ SecId: "F00000WI0D", Name: "Azvalor Internacional FI", ISIN: "ES0112611001", Currency: "EUR" }] });
+  };
+  response = await GET(request());
+  body = await response.json();
+  assert.equal(body.complete, true);
+  assert.equal(body.results[0].identifier, "ES0112611001");
+  assert.equal(body.results[0].morningstarId, "F00000WI0D");
+
   // Old empty results may come from malformed responses; they must be queried again.
   const storage = new Map([["fondoscope.search.v1:es:apple", JSON.stringify({ expiresAt: Date.now() + 604800000, results: [] })]]);
   globalThis.window = { localStorage: { getItem: (key) => storage.get(key), setItem: (key, value) => storage.set(key, value) } };
