@@ -121,7 +121,7 @@ def fetch_history_by_id(
     language: str = "en",
     deadline: float | None = None,
 ) -> pd.DataFrame:
-    url = "https://lt.morningstar.com/api/rest.svc/timeseries_price/t92wz0sj7c"
+    url = "https://lt.morningstar.com/api/rest.svc/timeseries_price/1c6qh1t6k9"
     params = {
         "idtype": "Morningstar",
         "frequency": frequency,
